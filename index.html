@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Princess 💌</title>
+    <style>
+        :root {
+            --soft-pink: #ffe4e1;
+            --deep-rose: #ff4d6d;
+            --text-gray: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'cursive', sans-serif;
+            background: linear-gradient(180deg, var(--soft-pink) 0%, #ffffff 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 450px;
+            width: 85%;
+            z-index: 10;
+            border: 2px solid var(--deep-rose);
+        }
+
+        /* Teddy Scene at the bottom */
+        .teddy-scene {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 50px;
+            font-size: 60px;
+            opacity: 0.8;
+        }
+
+        .male-teddy::after {
+            content: "🧸💔";
+            display: block;
+        }
+        
+        .female-teddy::after {
+            content: "🧸";
+            display: block;
+            transform: scaleX(-1); /* Facing the male teddy */
+        }
+        .female-teddy { position: relative; }
+        .female-teddy::before {
+            content: "❓🥺";
+            font-size: 20px;
+            position: absolute;
+            top: -20px;
+            left: 20px;
+        }
+
+        h1 { color: var(--deep-rose); margin-bottom: 10px; }
+        p { color: var(--text-gray); font-size: 18px; line-height: 1.5; }
+        
+        .letter-btn {
+            font-size: 60px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+        .letter-btn:hover { transform: scale(1.2) rotate(5deg); }
+        .click-text { font-size: 14px; color: var(--deep-rose); font-weight: bold; }
+
+        .btn-group { margin-top: 25px; position: relative; height: 60px; }
+        
+        .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .yes-btn { background: #4caf50; color: white; font-size: 18px; }
+        .no-btn { background: var(--deep-rose); color: white; position: absolute; }
+
+        .poem { font-style: italic; font-size: 16px; background: #fff5f6; padding: 15px; border-radius: 15px; }
+
+        #page2, #page3, #finalPage { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="container">
+        <h1>Hey...</h1>
+        <p>I hope you are doing well in your life.</p>
+        <p>This Valentine's week, I am trying to convince you.</p>
+        <p>Please accept my this letter.</p>
+        <button class="letter-btn" onclick="nextPage('page2')">💌</button>
+        <p class="click-text">Click on letter</p>
+    </div>
+
+    <div id="page2" class="container">
+        <h1>For My Princess 👑</h1>
+        <div class="poem">
+            <p><i>The stars are dim without your light,<br>
+             The days are long, and cold the night.<br>
+             I'm sorry for the storms we had,<br>
+             Losing you has made me sad.<br>
+            Give us a chance to start anew,<br>   
+            Because my heart still beats for you.</i></p>
+            <p>Will you accept my apology? 🥺</p>
+            <p>"I met you at a time I wasn’t searching for anyone... but the universe gave me you.</p>
+            <p>And I lost you right when you had become my everything."</p>
+            <p>I am deeply sorry for everything. Can we start again?</p>
+        </div>
+        <div class="btn-group">
+            <button class="btn yes-btn" onclick="nextPage('finalPage')">Yes 💖</button>
+            <button id="noBtn" class="btn no-btn" onclick="handleNo()">No 💔</button>
+        </div>
+    </div>
+
+    <div id="page3" class="container">
+        <h1 style="font-size: 40px;">🥺</h1>
+        <p><b>Please don't do this to me.</b></p>
+        <p>Think again and accept... this week is for love. ❤️</p>
+        <div class="btn-group">
+            <button class="btn yes-btn" onclick="nextPage('finalPage')">Okay, I accept</button>
+            <button id="noBtnMove" class="btn no-btn" onmouseover="moveNo()">No 💔</button>
+        </div>
+    </div>
+
+    <div id="finalPage" class="container">
+        <h1>Thank You! ❤️</h1>
+        <p>I know you are a kind hearted girl, my princess.</p>
+        <p>Text me on Instagram:</p>
+        <h2 style="color: var(--deep-rose);">iamshripurohit</h2>
+        <p>Say "Hey" ... I'm waiting.</p>
+    </div>
+
+    <div class="teddy-scene">
+        <div class="male-teddy"></div>
+        <div class="female-teddy"></div>
+    </div>
+
+    <script>
+        function nextPage(pageId) {
+            document.querySelectorAll('.container').forEach(p => p.style.display = 'none');
+            document.getElementById(pageId).style.display = 'block';
+        }
+
+        function handleNo() {
+            nextPage('page3');
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtnMove');
+            // Move button to random position
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
